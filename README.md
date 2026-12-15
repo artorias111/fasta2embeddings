@@ -28,3 +28,13 @@ A word of caution: The embeddings are the same length as the sequence (the exact
 
 There's two directories: `work` and `*.safetensors`. The `*.safetensors` directory contains a cleaned up collection of output files. `work` contains all the intermediate files and also a copy of the final output. You can safely remove this once you have all your safetensors. 
 See https://www.nextflow.io/docs/latest/workflow.html#outputs for more information.  
+
+
+### Pooling (Haven't tested it yet)
+`bin/pool_embeddings.py` turns the per-position output into one fixed-length vector per sequence, by taking the mean over positions. This overcomes the length issue if needed. 
+
+By default it leaves out the first 10 positions. At layer 26 of Evo 2 7B, those first positions have norms 7-50x larger than the rest and would dominate the mean. Change this with `--skip`.
+
+```shell
+python bin/pool_embeddings.py --safetensor out/*.safetensors --output pooled.safetensors
+```
